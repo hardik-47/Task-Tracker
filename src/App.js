@@ -1,23 +1,80 @@
-import logo from './logo.svg';
+
+import React, { useState } from 'react';
 import './App.css';
 
 function App() {
+  const [tasks, setTasks] = useState([]);
+  const [inputValue, setInputValue] = useState('');
+
+  const addTask = () => {
+    if (inputValue.trim() === '') return;
+
+    const newTask = {
+      id: Date.now(),
+      text: inputValue,
+      completed: false
+    };
+
+    setTasks([...tasks, newTask]);
+    setInputValue('');
+  };
+
+  const toggleComplete = (id) => {
+    const updatedTasks = tasks.map((task) => {
+      if (task.id === id) {
+        return { ...task, completed: !task.completed };
+      }
+      return task;
+    });
+    setTasks(updatedTasks);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+      <h1>Task Tracker</h1>
+
+      <div className="input-group">
+        <input
+          type="text"
+          placeholder="Enter a new task..."
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && addTask()}
+        />
+        <button className="add-btn" onClick={addTask}>
+          Add Task
+        </button>
+      </div>
+
+      <ul>
+        {tasks.length === 0 ? (
+          <p style={{ textAlign: 'center', color: '#888' }}>No tasks yet!</p>
+        ) : (
+          tasks.map((task) => (
+            <li key={task.id} className="task-item">
+              
+              <span className={`task-text ${task.completed ? 'completed' : ''}`}>
+                {task.text}
+              </span>
+
+              <div className="task-actions">
+              
+                <span className={`status-badge ${task.completed ? 'done' : ''}`}>
+                  {task.completed ? 'Completed' : 'Pending'}
+                </span>
+
+                
+                <button 
+                  className={`check-btn ${task.completed ? 'active' : ''}`}
+                  onClick={() => toggleComplete(task.id)}
+                >
+                  {task.completed ? 'Undo' : '✔'}
+                </button>
+              </div>
+            </li>
+          ))
+        )}
+      </ul>
     </div>
   );
 }
