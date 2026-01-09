@@ -5,7 +5,7 @@ import './App.css';
 function App() {
   const [tasks, setTasks] = useState([]);
   const [inputValue, setInputValue] = useState('');
-
+// Function to add a Task
   const addTask = () => {
     if (inputValue.trim() === '') return;
 
@@ -18,7 +18,7 @@ function App() {
     setTasks([...tasks, newTask]);
     setInputValue('');
   };
-
+// Function to change completed pending state
   const toggleComplete = (id) => {
     const updatedTasks = tasks.map((task) => {
       if (task.id === id) {
@@ -32,7 +32,7 @@ function App() {
   return (
     <div className="app-container">
       <h1>Task Tracker</h1>
-
+    {/* Task input field */}
       <div className="input-group">
         <input
           type="text"
@@ -45,7 +45,7 @@ function App() {
           Add Task
         </button>
       </div>
-
+      {/* Task List */}
       <ul>
         {tasks.length === 0 ? (
           <p style={{ textAlign: 'center', color: '#888' }}>No tasks yet!</p>
